@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Vaishnavi - Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px 20px;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(255, 0, 100, 0.2);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff4081;
+        }
+        
+        .for-vaishnavi {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4081;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #d32f2f;
+            font-size: clamp(2rem, 7vw, 3.2rem);
+            margin-bottom: 15px;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .heart {
+            color: #ff4081;
+            font-size: clamp(3.5rem, 12vw, 5rem);
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.15); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .question {
+            font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+            color: #880e4f;
+            margin: 25px 0 35px;
+            font-weight: 900;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+        
+        .vaishnavi-name {
+            color: #ff4081;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            display: inline-block;
+            transform: rotate(-5deg);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0 5px;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        button {
+            padding: 20px 30px;
+            font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #yesBtn {
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            color: white;
+            border: 3px solid #388E3C;
+        }
+        
+        #noBtn {
+            background: linear-gradient(to bottom, #f44336, #c62828);
+            color: white;
+            border: 3px solid #d32f2f;
+        }
+        
+        #yesBtn:hover, #yesBtn:focus {
+            background: linear-gradient(to bottom, #388E3C, #1B5E20);
+        }
+        
+        #noBtn:hover, #noBtn:focus {
+            background: linear-gradient(to bottom, #d32f2f, #b71c1c);
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+        
+        button:active::after {
+            opacity: 1;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.35);
+            font-size: 20px;
+            animation: float 8s infinite linear;
+            opacity: 0;
+        }
+        
+        .floating-letter {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.4);
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .message {
+            display: none;
+            font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+            color: #d32f2f;
+            margin-top: 30px;
+            padding: 25px 20px;
+            background: rgba(255, 235, 238, 0.95);
+            border-radius: 20px;
+            animation: fadeIn 0.8s;
+            line-height: 1.4;
+            border: 4px solid #ff4081;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sure-message {
+            font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+            color: #880e4f;
+            margin: 0 0 35px;
+            padding: 0 15px;
+            display: none;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        
+        .final-message {
+            font-size: clamp(1.8rem, 5.5vw, 2.6rem);
+            color: #d32f2f;
+            margin-top: 30px;
+            padding: 25px 20px;
+            background: rgba(255, 235, 238, 0.95);
+            border-radius: 20px;
+            display: none;
+            animation: fadeIn 1s;
+            line-height: 1.4;
+            border: 4px solid #ff4081;
+            font-weight: bold;
+        }
+        
+        .final-heart {
+            color: #ff4081;
+            font-size: clamp(3.5rem, 12vw, 5rem);
+            margin: 20px 0;
+            animation: heartbeat 1s infinite;
+            display: inline-block;
+        }
+        
+        .tap-instruction {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 15px;
+            font-style: italic;
+            display: none;
+        }
+        
+        .mobile-tap {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Landscape mode optimization */
+        @media (orientation: landscape) and (max-height: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                max-width: 90%;
+            }
+            
+            .question, .sure-message {
+                margin: 15px 0 25px;
+            }
+            
+            .buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            button {
+                max-width: 200px;
+                padding: 15px 20px;
+            }
+            
+            .heart, .final-heart {
+                margin: 10px 0;
+            }
+        }
+        
+        /* Tablet and larger screens */
+        @media (min-width: 768px) {
+            .buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            button {
+                max-width: 220px;
+            }
+            
+            .tap-instruction {
+                display: block;
+            }
+        }
+        
+        /* Prevent text selection on buttons */
+        button, .question, .sure-message, .message, .final-message {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Improve touch targets */
+        button, .heart {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Safe area for notched phones */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(15px, env(safe-area-inset-left));
+                padding-right: max(15px, env(safe-area-inset-right));
+                padding-top: max(15px, env(safe-area-inset-top));
+                padding-bottom: max(15px, env(safe-area-inset-bottom));
+            }
+        }
+        
+        .special-name {
+            background: linear-gradient(45deg, #ff4081, #d32f2f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 5px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="for-vaishnavi">For Vaishnavi 💕</div>
+        <h1>Valentine's Day Proposal</h1>
+        
+        <div class="heart">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div id="mainQuestion" class="question">
+            Dear <span class="vaishnavi-name">Vaishnavi</span>, will you be my Valentine? 💝
+        </div>
+        
+        <div id="sureMessage" class="sure-message">
+            Are you sure about that, <span class="vaishnavi-name">Vaishnavi</span>? 😢
+        </div>
+        
+        <div class="buttons">
+            <button id="yesBtn" class="mobile-tap">
+                <span>YES!</span>
+            </button>
+            <button id="noBtn" class="mobile-tap">
+                <span>No</span>
+            </button>
+        </div>
+        
+        <div id="responseMessage" class="message">
+            <span class="special-name">Vaishnavi</span>, you've made me the happiest person! 💖🎉<br>
+            Happy Valentine's Day, my love! 💕
+        </div>
+        
+        <div id="notSureMessage" class="message">
+            No you're not sure, <span class="vaishnavi-name">Vaishnavi</span>! Let's try this again... 😉
+        </div>
+        
+        <div id="finalMessage" class="final-message">
+            <div class="final-heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p>I knew you'd come back, <span class="special-name">Vaishnavi</span>! 💕</p>
+            <p>So... Will you be my Valentine?</p>
+        </div>
+        
+        <div class="tap-instruction">
+            Tap the buttons to respond
+        </div>
+        
+        <div class="hearts-container" id="heartsContainer"></div>
+    </div>
+
+    <script>
+        // Mobile-optimized script for Vaishnavi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating hearts and letters with Vaishnavi's name
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = window.innerWidth < 768 ? 12 : 20;
+            const letters = ['V', 'A', 'I', 'S', 'H', 'N', 'A', 'V', 'I', '💖'];
+            
+            // Create floating hearts
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Create floating letters from Vaishnavi's name
+            for (let i = 0; i < letters.length; i++) {
+                const letter = document.createElement('div');
+                letter.classList.add('floating-letter');
+                letter.textContent = letters[i];
+                letter.style.left = Math.random() * 100 + 'vw';
+                letter.style.animationDelay = (Math.random() * 5 + 3) + 's';
+                letter.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                heartsContainer.appendChild(letter);
+            }
+            
+            // DOM Elements
+            const mainQuestion = document.getElementById('mainQuestion');
+            const sureMessage = document.getElementById('sureMessage');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const responseMessage = document.getElementById('responseMessage');
+            const notSureMessage = document.getElementById('notSureMessage');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            // State variables
+            let noClickCount = 0;
+            let isSureStage = false;
+            let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            // Optimize for touch devices
+            if (isMobile) {
+                document.querySelectorAll('button').forEach(btn => {
+                    btn.classList.remove('mobile-tap');
+                });
+            }
+            
+            // Add celebration hearts function
+            function addCelebrationHearts() {
+                for (let i = 0; i < 10; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = '0s';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.color = '#ff4081';
+                    heartsContainer.appendChild(heart);
+                }
+                
+                // Add Vaishnavi letters
+                for (let i = 0; i < letters.length; i++) {
+                    const letter = document.createElement('div');
+                    letter.classList.add('floating-letter');
+                    letter.textContent = letters[i];
+                    letter.style.left = Math.random() * 100 + 'vw';
+                    letter.style.animationDelay = (Math.random() * 2) + 's';
+                    letter.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    letter.style.color = '#d32f2f';
+                    heartsContainer.appendChild(letter);
+                }
+            }
+            
+            // Move button function for mobile
+            function moveNoButton() {
+                if (isMobile) {
+                    // On mobile, move within container bounds
+                    const container = document.querySelector('.container');
+                    const containerRect = container.getBoundingClientRect();
+                    const buttonRect = noBtn.getBoundingClientRect();
+                    
+                    const maxX = containerRect.width - buttonRect.width - 20;
+                    const maxY = containerRect.height - buttonRect.height - 20;
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    noBtn.style.position = 'absolute';
+                    noBtn.style.left = randomX + 'px';
+                    noBtn.style.top = randomY + 'px';
+                    noBtn.style.zIndex = '10';
+                } else {
+                    // On desktop, move within viewport
+                    const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+                    const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = randomX + 'px';
+                    noBtn.style.top = randomY + 'px';
+                }
+            }
+            
+            // Yes button handler
+            function handleYesClick() {
+                if (isSureStage) {
+                    // User clicked "yes" when asked "are you sure?"
+                    notSureMessage.style.display = 'block';
+                    responseMessage.style.display = 'none';
+                    sureMessage.style.display = 'none';
+                    mainQuestion.style.display = 'none';
+                    
+                    setTimeout(function() {
+                        notSureMessage.style.display = 'none';
+                        finalMessage.style.display = 'block';
+                        
+                        // Change buttons
+                        yesBtn.innerHTML = "<span>YES! Of Course!</span>";
+                        noBtn.innerHTML = "<span>Still No</span>";
+                        isSureStage = false;
+                        noClickCount = 0;
+                        
+                        // Reset button position
+                        noBtn.style.position = '';
+                        noBtn.style.left = '';
+                        noBtn.style.top = '';
+                        noBtn.style.zIndex = '';
+                        noBtn.style.fontSize = '';
+                        
+                        addCelebrationHearts();
+                    }, 2000);
+                } else {
+                    // User said YES to being Valentine!
+                    responseMessage.style.display = 'block';
+                    sureMessage.style.display = 'none';
+                    mainQuestion.style.display = 'none';
+                    
+                    // Change buttons
+                    yesBtn.style.display = 'none';
+                    noBtn.innerHTML = "<span>Start Over</span>";
+                    noBtn.style.background = "linear-gradient(to bottom, #2196F3, #0D47A1)";
+                    noBtn.style.borderColor = "#1565C0";
+                    
+                    // Reset button position
+                    noBtn.style.position = '';
+                    noBtn.style.left = '';
+                    noBtn.style.top = '';
+                    noBtn.style.zIndex = '';
+                    
+                    addCelebrationHearts();
+                    
+                    // Vibrate on success if supported
+                    if (navigator.vibrate) {
+                        navigator.vibrate([100, 50, 100, 50, 100]);
+                    }
+                }
+            }
+            
+            // No button handler
+            function handleNoClick() {
+                // If we're in "start over" mode
+                if (noBtn.innerHTML.includes("Start Over")) {
+                    window.location.reload();
+                    return;
+                }
+                
+                // If we're in "still no" mode after final message
+                if (noBtn.innerHTML.includes("Still No")) {
+                    isSureStage = true;
+                    finalMessage.style.display = 'none';
+                    sureMessage.style.display = 'block';
+                    mainQuestion.style.display = 'none';
+                    noBtn.innerHTML = "<span>No</span>";
+                    
+                    // Reset button position
+                    noBtn.style.position = '';
+                    noBtn.style.left = '';
+                    noBtn.style.top = '';
+                    noBtn.style.zIndex = '';
+                    return;
+                }
+                
+                // Regular "no" button behavior
+                noClickCount++;
+                
+                if (noClickCount === 1) {
+                    // First "no" click
+                    isSureStage = true;
+                    sureMessage.style.display = 'block';
+                    mainQuestion.style.display = 'none';
+                    responseMessage.style.display = 'none';
+                    
+                    // Change button text
+                    yesBtn.innerHTML = "<span>Yes, I'm sure</span>";
+                    noBtn.innerHTML = "<span>No, I'm not sure</span>";
+                    
+                    // Vibrate lightly if supported
+                    if (navigator.vibrate) {
+                        navigator.vibrate(100);
+                    }
+                } else {
+                    // Subsequent "no" clicks
+                    moveNoButton();
+                    
+                    // Change button text randomly
+                    const noTexts = [
+                        "Are you sure, Vaishnavi?",
+                        "Think again, beautiful!",
+                        "Really, Vaishnavi?",
+                        "Please say yes?",
+                        "Give it another thought!",
+                        "Don't break my heart!",
+                        "I'll be so sad!",
+                        "Try clicking YES!",
+                        "You might regret this!",
+                        "Last chance, Vaishnavi!"
+                    ];
+                    
+                    const randomIndex = Math.floor(Math.random() * noTexts.length);
+                    noBtn.innerHTML = `<span>${noTexts[randomIndex]}</span>`;
+                    
+                    // Make the button smaller (but not too small)
+                    const currentFontSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+                    const newSize = Math.max(currentFontSize * 0.9, 16);
+                    noBtn.style.fontSize = newSize + 'px';
+                    
+                    // Make yes button bigger
+                    const yesFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                    yesBtn.style.fontSize = Math.min(yesFontSize * 1.1, 28) + 'px';
+                    
+                    // Vibrate if supported
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                }
+            }
+            
+            // Event listeners for yes button
+            yesBtn.addEventListener('click', handleYesClick);
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'translateY(4px)';
+                this.style.boxShadow = '0 2px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.1)';
+            });
+            yesBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = '';
+                this.style.boxShadow = '';
+                handleYesClick();
+            });
+            
+            // Event listeners for no button
+            noBtn.addEventListener('click', handleNoClick);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'translateY(4px)';
+                this.style.boxShadow = '0 2px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.1)';
+            });
+            noBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = '';
+                this.style.boxShadow = '';
+                handleNoClick();
+            });
+            
+            // Make the no button run away when cursor approaches (desktop only)
+            if (!isMobile) {
+                noBtn.addEventListener('mouseover', function() {
+                    if (noClickCount > 1 && !isSureStage) {
+                        moveNoButton();
+                    }
+                });
+            }
+            
+            // Initialize with a warm message
+            console.log("💝 For Vaishnavi - Valentine's Proposal Website 💝");
+        });
+    </script>
+</body>
+</html>
